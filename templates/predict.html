@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flight Price Prediction</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef4fa;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #075985;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #0284c7;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Flight Price Prediction</h1>
+
+    <form action="/predict" method="POST">
+
+        <label>Airline</label>
+        <select name="airline" required>
+            <option value="IndiGo">IndiGo</option>
+            <option value="Air India">Air India</option>
+            <option value="Vistara">Vistara</option>
+            <option value="SpiceJet">SpiceJet</option>
+            <option value="AirAsia">AirAsia</option>
+        </select>
+
+        <label>Source</label>
+        <input type="text" name="source" placeholder="Bangalore" required>
+
+        <label>Destination</label>
+        <input type="text" name="destination" placeholder="Delhi" required>
+
+        <label>Month</label>
+        <input type="number" name="month" min="1" max="12" required>
+
+        <label>Day</label>
+        <input type="number" name="day" min="1" max="31" required>
+
+        <label>Departure Hour</label>
+        <input type="number" name="departure_hour" min="0" max="23" required>
+
+        <label>Number of Stops</label>
+        <input type="number" name="stops" min="0" required>
+
+        <label>Duration (Minutes)</label>
+        <input type="number" name="duration_min" min="1" required>
+
+        <button type="submit">Predict Price</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

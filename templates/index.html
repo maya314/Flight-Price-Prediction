@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flight Price Prediction</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav>
+    <h2>Flight Price Predictor</h2>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="/search">Search Flights</a>
+        <a href="/predict">Predict Price</a>
+        <a href="/reports">Reports</a>
+    </div>
+</nav>
+
+<div class="hero">
+
+    <h1>Welcome to Flight Price Prediction System</h1>
+
+    <p>
+        Find available flights and predict flight prices
+        using Machine Learning.
+    </p>
+
+    <div class="buttons">
+
+        <a href="/search" class="btn">
+            Search Flights
+        </a>
+
+        <a href="/predict" class="btn">
+            Predict Flight Price
+        </a>
+
+    </div>
+
+</div>
+
+<div class="features">
+
+    <div class="feature-card">
+        <h3>Search Flights</h3>
+        <p>Find flights between different cities.</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>Price Prediction</h3>
+        <p>Predict ticket prices using Random Forest.</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>Reports</h3>
+        <p>View cheapest flights and airline reports.</p>
+    </div>
+
+</div>
+
+<footer>
+    Flight Price Prediction DBMS Project
+</footer>
+
+</body>
+</html>

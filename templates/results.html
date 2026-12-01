@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flight Results</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #075985;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #12304a;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f2f6fa;
+        }
+
+        .price {
+            color: green;
+            font-weight: bold;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #0ea5e9;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Flight Search Results</h1>
+
+    <h3>From: {{ source }} | To: {{ destination }}</h3>
+    <h3>Departure Date: {{ date }}</h3>
+
+    {% if db_error %}
+        <p class="error">Database Error: {{ db_error }}</p>
+
+    {% elif flights %}
+
+        <h2>{{ flights|length }} Flights Found</h2>
+
+        <table>
+            <tr>
+                <th>Flight ID</th>
+                <th>Airline</th>
+                <th>Source</th>
+                <th>Destination</th>
+                <th>Departure</th>
+                <th>Arrival</th>
+                <th>Duration</th>
+                <th>Stops</th>
+                <th>Price</th>
+                <th>Seats</th>
+            </tr>
+
+            {% for flight in flights %}
+            <tr>
+                <td>{{ flight.Flight_ID }}</td>
+                <td>{{ flight.Airline_Name }}</td>
+                <td>{{ flight.Source }}</td>
+                <td>{{ flight.Destination }}</td>
+                <td>{{ flight.Departure_Time }}</td>
+                <td>{{ flight.Arrival_Time }}</td>
+                <td>{{ flight.Duration_Minutes }} min</td>
+                <td>{{ flight.Stops }}</td>
+                <td class="price">₹{{ flight.Price }}</td>
+                <td>{{ flight.Seats_Available }}</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    {% else %}
+
+        <h3>No available flights found for the selected details.</h3>
+
+    {% endif %}
+
+    <a href="/search">Search Again</a>
+    <a href="/predict">Predict Price</a>
+
+</div>
+
+</body>
+</html>

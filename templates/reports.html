@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Reports</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav>
+    <h2>Flight Price Predictor</h2>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="/search">Search Flights</a>
+        <a href="/predict">Predict Price</a>
+        <a href="/reports">Reports</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <h1>Admin Reports</h1>
+
+
+    <!-- REPORT 1 -->
+
+    <h2>1. Cheapest Flights</h2>
+
+    <div class="table-container">
+
+        <table>
+
+            <tr>
+                <th>Flight ID</th>
+                <th>Airline</th>
+                <th>Source</th>
+                <th>Destination</th>
+                <th>Date</th>
+                <th>Price</th>
+            </tr>
+
+            {% for flight in cheapest %}
+
+            <tr>
+                <td>{{ flight.Flight_ID }}</td>
+                <td>{{ flight.Airline_Name }}</td>
+                <td>{{ flight.Source }}</td>
+                <td>{{ flight.Destination }}</td>
+                <td>{{ flight.Departure_Date }}</td>
+                <td>₹ {{ flight.Price }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+
+    <!-- REPORT 2 -->
+
+    <h2>2. Airline-Wise Bookings</h2>
+
+    <div class="table-container">
+
+        <table>
+
+            <tr>
+                <th>Airline</th>
+                <th>Total Bookings</th>
+            </tr>
+
+            {% for booking in bookings %}
+
+            <tr>
+                <td>{{ booking.Airline_Name }}</td>
+                <td>{{ booking.Total_Bookings }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+
+    <!-- REPORT 3 -->
+
+    <h2>3. Average Airline Price</h2>
+
+    <div class="table-container">
+
+        <table>
+
+            <tr>
+                <th>Airline</th>
+                <th>Average Price</th>
+            </tr>
+
+            {% for item in average_prices %}
+
+            <tr>
+                <td>{{ item.Airline_Name }}</td>
+                <td>₹ {{ item.Average_Price or 0 }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

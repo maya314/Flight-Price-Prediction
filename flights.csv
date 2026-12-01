@@ -1,0 +1,27 @@
+
+airline,source,destination,month,day,departure_hour,stops,duration_min,price
+IndiGo,Bangalore,Delhi,12,15,8,0,150,4500
+Air India,Bangalore,Delhi,12,15,11,0,135,5200
+Vistara,Bangalore,Delhi,12,16,9,0,145,5800
+SpiceJet,Bangalore,Delhi,12,17,14,1,240,4900
+AirAsia,Bangalore,Delhi,12,18,18,1,260,4700
+IndiGo,Delhi,Mumbai,12,15,7,0,130,4200
+Air India,Delhi,Mumbai,12,16,10,0,125,5100
+Vistara,Delhi,Mumbai,12,17,12,0,135,6000
+SpiceJet,Delhi,Mumbai,12,18,15,1,220,4500
+AirAsia,Delhi,Mumbai,12,19,19,1,230,4300
+IndiGo,Bangalore,Chennai,12,15,6,0,75,3000
+Air India,Bangalore,Chennai,12,16,9,0,80,3800
+Vistara,Bangalore,Chennai,12,17,13,0,85,4200
+SpiceJet,Bangalore,Chennai,12,18,16,1,150,3500
+AirAsia,Bangalore,Chennai,12,19,20,0,90,3200
+IndiGo,Mumbai,Hyderabad,12,15,8,0,95,3300
+Air India,Mumbai,Hyderabad,12,16,11,0,100,4100
+Vistara,Mumbai,Hyderabad,12,17,14,0,105,4800
+SpiceJet,Mumbai,Hyderabad,12,18,17,1,180,3700
+AirAsia,Mumbai,Hyderabad,12,19,20,0,110,3400
+IndiGo,Chennai,Kolkata,12,15,7,1,210,5500
+Air India,Chennai,Kolkata,12,16,10,0,165,6200
+Vistara,Chennai,Kolkata,12,17,13,0,170,6800
+SpiceJet,Chennai,Kolkata,12,18,16,1,230,5700
+AirAsia,Chennai,Kolkata,12,19,19,1,240,5300
